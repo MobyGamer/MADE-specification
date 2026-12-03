@@ -1,6 +1,6 @@
 # MADE: Measure of AI in Design & Execution
 
-MADE is a self-disclosure AI rating scale for creative and technical works that separates human conceptual authorship (Ideation / Design) from mechanical production (Execution). For more information, as well as an interactive builder for MADE disclosures, visit https://madespec.org/
+MADE is a self-disclosure AI rating scale for published or distributed creative and technical works that separates conceptual design (Ideation) from tangible production (Execution). For more information, as well as an interactive builder for MADE disclosures, visit https://madespec.org/
 
 The canonical MADE specification is located in [`MADE-SPECIFICATION.md`](MADE-SPECIFICATION.md), which can be referenced as a "ground truth" document for MADE.
 

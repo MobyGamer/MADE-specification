@@ -1,6 +1,6 @@
-# MADE: Measure of AI in Design & Execution, Specification v1.0.0-rc4
+# MADE: Measure of AI in Design & Execution, Specification v1.0.0-rc5
 
-- **Version:** 1.0.0-rc4
+- **Version:** 1.0.0-rc5
 - **Status:** Release Candidate
 - **Canonical URI:** https://madespec.org/
 - **Repository:** https://github.com/MobyGamer/MADE-specification
@@ -13,19 +13,19 @@
 
 ## 1. Purpose & Philosophy <!-- nav: Purpose & Philosophy -->
 
-**MADE (Measure of AI in Design & Execution)** is a voluntary, author-declared rating framework that enables creators of software, writing, art, music, and other public works to transparently communicate how generative AI was used in their projects. What sets MADE apart from previous AI disclosure scales is that it rates *conceptual design* separately from *mechanical implementation*, rather than reducing an entire project to a single number.
+**MADE (Measure of AI in Design & Execution)** is a voluntary, author-declared rating framework for published or distributed creative and technical works (such as software, games, written publications, visual and digital art, and recorded music) that enables creators to transparently communicate how generative AI was used in their projects. What sets MADE apart from previous AI disclosure scales is that it rates *conceptual design* separately from *tangible production*, rather than reducing an entire project to a single number.
 
 ### Why Single-Number Scales Fail
 Different audiences, creative disciplines, and platforms care about different aspects of how a work was made. Some care primarily about *conceptual origin* (whether the underlying ideas, architecture, plot, or composition came from a human mind), while others care primarily about *tangible craft* (whether the code, prose, artwork, or recording was produced by hand).
 
-Most disclosure scales and frameworks[^1] collapse both categories onto a single numeric spectrum or a single category label, routinely placing *brainstorming and ideation* at a lower number than *mechanical implementation*. Merging these two independent categories into one score obscures how a work was actually made:
+Most disclosure scales and frameworks[^1] collapse both categories onto a single numeric spectrum or a single category label, routinely placing *brainstorming and ideation* at a lower number than *tangible production*. Merging these two independent categories into one score obscures how a work was actually made:
 1. A creator who prompts an AI model for all creative concepts, *and then manually types, codes, or illustrates the result*, receives a "low" AI rating, obscuring that the underlying design originated from AI.
 2. A creator who conceives a 100% original design, hand-crafts the primary work, and uses AI strictly to handle repetitive procedural tasks (such as writing file-conversion utilities, or cleaning up audio and image noise) is assigned a "high" AI rating, obscuring that the core design and primary craft are human-authored.
 
 ### MADE's Balanced Alternative: Separating Ideation from Execution
 MADE resolves this problem by evaluating a project across two distinct rating categories, each scored from `0` to `4`:
 - **Ideation (`I0` to `I4`)** measures how the ideas, concepts, structure, design, composition, or algorithms were originated.
-- **Execution (`E0` to `E4`)** measures how the tangible work (code, prose, visual art, music, etc.) was mechanically produced.
+- **Execution (`E0` to `E4`)** measures how the tangible work (code, prose, visual art, music, etc.) was produced.
 
 Both categories use the same five symmetrical, whole-number levels:
 - **`0`: Unassisted**
@@ -34,14 +34,22 @@ Both categories use the same five symmetrical, whole-number levels:
 - **`3`: Directed**
 - **`4`: Autonomous**
 
-MADE is a descriptive measurement standard, not a value judgment. It separates conceptual origin from mechanical production so creators can describe their process accurately, leaving audiences to apply their own priorities.
+**MADE is a descriptive measurement standard, not a value judgment.** It separates conceptual origin from tangible production so creators can describe their process accurately, leaving audiences to apply their own priorities.
 
-Example Usage: Assume a creative project was 100% designed by a human, who then used AI to generate the supporting material alongside hand-crafted primary work. The project's author could then self-disclose the following MADE score:
+In many creative disciplines, ideation and execution happen iteratively, and continuously inform one another, rather than unfolding in two strictly isolated phases. MADE separates them as a practical disclosure shorthand for published artifacts (comparable to film or album credits distinguishing composition from performance and production), not as a claim that the two are philosophically or aesthetically separable. Ephemeral live performances, everyday activities, or workflows where a creator prefers a brief plain-English note remain outside MADE's intended scope.
+
+### Example Usage
+
+Assume a creative project was 100% designed by a human, who then used AI to generate the supporting material alongside hand-crafted primary work. The project's author could then self-disclose the following MADE score:
 
 ```markdown
 MADE: I0 / E2
-(or:)
+
+# Expanded form
 MADE: I0 / E2 (Ideation: Unassisted; Execution: Hybrid)
+
+# Regular form, disclosing what tools were used
+MADE: I0 / E2 [Claude Code, Midjourney]
 ```
 
 ---
@@ -202,13 +210,13 @@ Mostly yes. Major digital storefronts already draw a practical line between assi
 No, because C2PA and MADE solve different problems. C2PA embeds cryptographic assertions inside binary files to verify editing history and tool provenance, while MADE is used to self-declare how much AI was involved in the creation of an asset.
 
 ### If I prompt an AI tool with my own original idea, can I use `I0` (Unassisted) Ideation?
-`I0` is meant to represent unassisted ideation; a wholly original idea represented in great detail. `I0` means you personally originated the concrete structure, plot, composition, or architecture before any tool execution. Simply entering a short prompt and letting an AI generate the underlying structure, details, or creative direction is `I3` (Directed) or `I4` (Autonomous) Ideation, not `I0`.
+`I0` is meant to represent unassisted ideation; a wholly original idea developed in concrete detail without AI consultation. `I0` means you personally originated the structure, plot, composition, or architecture (whether planned upfront or discovered iteratively while working) without relying on AI to generate conceptual elements. Simply entering a short prompt and letting an AI generate the underlying structure, details, or creative direction is `I3` (Directed) or `I4` (Autonomous) Ideation, not `I0`.
 
 ---
 
 ## 7. Authorship & Provenance <!-- nav: Authorship -->
 
-The MADE standard was created by Jim Leonard (<mobygamer@gmail.com>) to provide programmers, writers, visual artists, musicians, and independent creators with a human-readable self-disclosure standard that distinguishes human conceptual originality from mechanical AI assistance.
+The MADE standard was created by Jim Leonard (<mobygamer@gmail.com>) to provide programmers, writers, visual artists, musicians, and independent creators with a human-readable self-disclosure standard that distinguishes conceptual design from tangible production.
 
 ---
 
