@@ -1,6 +1,6 @@
 # MADE: Measure of AI in Design & Execution
 
-MADE is a self-disclosure AI rating scale for published or distributed creative and technical works that separates conceptual design (Ideation) from tangible production (Execution). For more information, as well as an interactive builder for MADE disclosures, visit https://madespec.org/
+MADE is a voluntary AI disclosure scale for creative and technical works, separating conceptual design (Ideation) from tangible production (Execution). For more information, as well as an interactive builder for MADE disclosures, visit https://madespec.org/
 
 The canonical MADE specification is located in [`MADE-SPECIFICATION.md`](MADE-SPECIFICATION.md), which can be referenced as a "ground truth" document for MADE.
 
@@ -12,7 +12,7 @@ The canonical MADE specification is located in [`MADE-SPECIFICATION.md`](MADE-SP
 
 The MADE Specification itself is, appropriately, self-disclosed under the **MADE (Measure of AI in Design & Execution)** standard:
 - **Ideation (`I0`, Unassisted):** 100% human-originated concepts, designs, compositions, and algorithms. Zero AI consultation.
-- **Execution (`E0,E2-E3`, Unassisted, Hybrid, Directed):** Project components span multiple execution levels (E0,E2-E3: Unassisted, Hybrid, Directed). See the component breakdown for details:
+- **Execution (`E0,E2-E3`, Unassisted, Hybrid, Directed):** Project components span multiple execution levels. See the component breakdown for details:
 
 ### Component Breakdown
 
@@ -20,7 +20,7 @@ The MADE Specification itself is, appropriately, self-disclosed under the **MADE
 | :--- | :--- | :--- | :--- |
 | **MADE Specification** | **<code>I0&nbsp;/&nbsp;E0</code>** | Ideation: Unassisted; Execution: Unassisted | The MADE specification itself was authored by a human. |
 | **MADE Landing Page** | **<code>I0&nbsp;/&nbsp;E2</code>** | Ideation: Unassisted; Execution: Hybrid | Landing page design, layout, and non-interactive elements were designed by a human, partially executed by AI. |
-| **MADE Interactive Builder** | **<code>I0&nbsp;/&nbsp;E3</code>** | Ideation: Unassisted; Execution: Directed | The interactive builder design and behavior were conceived by a human; AI wrote the HTML and javascript. |
+| **MADE Interactive Builder** | **<code>I0&nbsp;/&nbsp;E3</code>** | Ideation: Unassisted; Execution: Directed | The interactive builder design and behavior were conceived by a human; AI wrote the HTML and JavaScript. |
 
 ## License
 

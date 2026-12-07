@@ -108,8 +108,8 @@ _WS_PAT = r"(?:\s|&nbsp;|&#0*160;|&#[xX]0*[aA]0;)+"
 _TITLES_PAT = r"(?:Unassisted|Assisted|Hybrid|Directed|Autonomous)"
 _TITLE_LIST_PAT = rf"{_TITLES_PAT}(?:,{_WS_PAT}{_TITLES_PAT})*"
 _TOOL_ATTR_PAT = (
-    rf"(?:{_WS_PAT}\[[A-Za-z0-9_./+-]+(?:{_WS_PAT}[A-Za-z0-9_./+-]+)*"
-    rf"(?:,{_WS_PAT}[A-Za-z0-9_./+-]+(?:{_WS_PAT}[A-Za-z0-9_./+-]+)*)*\])?"
+    rf"(?:{_WS_PAT}\[[A-Za-z0-9_./+:-]+(?:{_WS_PAT}[A-Za-z0-9_./+:-]+)*"
+    rf"(?:,{_WS_PAT}[A-Za-z0-9_./+:-]+(?:{_WS_PAT}[A-Za-z0-9_./+:-]+)*)*\])?"
 )
 _I_EXPR_PAT = r"I[0-4](?:-I[0-4])?(?:,I[0-4](?:-I[0-4])?)*"
 _E_EXPR_PAT = r"E[0-4](?:-E[0-4])?(?:,E[0-4](?:-E[0-4])?)*"
@@ -997,15 +997,15 @@ def parse_and_compile_spec(spec_text: str) -> dict[str, Any]:
         key_html = render_inline(key)
         val_html = render_inline(val)
         meta_items_html.append(
-            '        <div class="meta-item">\n'
-            f"          <strong>{key_html}</strong>\n"
-            f"          <span>{val_html}</span>\n"
-            "        </div>"
+            '      <div class="meta-item">\n'
+            f"        <strong>{key_html}</strong>\n"
+            f"        <span>{val_html}</span>\n"
+            "      </div>"
         )
     meta_grid_html = (
-        '      <div class="meta-grid">\n'
+        '    <div class="meta-grid">\n'
         + "\n".join(meta_items_html)
-        + "\n      </div>"
+        + "\n    </div>"
     )
 
     extra_preamble_html = ""
@@ -1065,10 +1065,9 @@ def parse_and_compile_spec(spec_text: str) -> dict[str, Any]:
             card_open = '    <div class="card">'
 
         indented_body = indent_block(body_html, 6)
-        if sec_idx == 0:
+        if sec_idx == 0 and extra_preamble_html:
             card_html = (
-                f"{card_open}\n"
-                f"{meta_grid_html}{extra_preamble_html}\n\n"
+                f"{card_open}{extra_preamble_html}\n\n"
                 f"{indented_body}\n"
                 "    </div>"
             )
@@ -1176,28 +1175,10 @@ def parse_and_compile_spec(spec_text: str) -> dict[str, Any]:
     header_h1_html = f"    <h1>{html.escape(display_h1, quote=False)}</h1>"
     tab1_btn_html = (
         '      <button class="tab-btn active" onclick="switchTab(\'spec\', this)">'
-        f"Full v{html.escape(version, quote=False)} Specification</button>"
+        f"{html.escape(acronym, quote=False)} Specification</button>"
     )
 
-    author_html = render_inline(meta_map["Author"])
-    spec_license_html = render_inline(meta_map["Specification License"])
-    templates_license_val = (
-        meta_map.get("Templates, Badges, Tags, & Code License")
-        or meta_map["Templates, Badges, & Header Tags License"]
-    )
-    templates_license_html = render_inline(templates_license_val)
-    footer_html = (
-        "    <p>\n"
-        f"      <strong>{html.escape(acronym, quote=False)} Specification "
-        f"v{html.escape(version, quote=False)}</strong> "
-        f"is licensed under {spec_license_html}.<br>\n"
-        "      All generated badges, disclosure snippets, metadata header tags, and accompanying software scripts "
-        f"are dedicated to the public domain under {templates_license_html}.<br>\n"
-        "      Official specification source, templates, and grammar files: "
-        f'<a href="{html.escape(repo_url, quote=True)}" target="_blank" rel="noopener">'
-        f"{html.escape(acronym, quote=False)} Project Files on GitHub</a>.\n"
-        "    </p>"
-    )
+    footer_html = meta_grid_html
 
     canonical_uri = (
         meta_map.get("Canonical URI")

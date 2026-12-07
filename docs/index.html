@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="canonical" href="https://madespec.org/">
-  <meta name="description" content="MADE (Measure of AI in Design &amp; Execution) is an open, author-declared AI disclosure rating scale for published or distributed creative and technical works, separating conceptual design (Ideation) from tangible production (Execution).">
+  <meta name="description" content="MADE (Measure of AI in Design &amp; Execution) is a voluntary AI disclosure scale for creative and technical works, separating conceptual design (Ideation) from tangible production (Execution).">
   <meta property="og:title" content="MADE: Measure of AI in Design &amp; Execution">
-  <meta property="og:description" content="An open self-disclosure AI rating standard for published or distributed works, separating conceptual design (Ideation) from tangible production (Execution).">
+  <meta property="og:description" content="A voluntary AI disclosure scale for creative and technical works, separating conceptual design (Ideation) from tangible production (Execution).">
   <meta property="og:url" content="https://madespec.org/">
   <meta property="og:type" content="website">
   <!-- SYNC:HEAD-TITLE:START -->
-  <title>MADE v1.0.0-rc5: Measure of AI in Design &amp; Execution</title>
+  <title>MADE v1.0.0-rc6: Measure of AI in Design &amp; Execution</title>
   <!-- SYNC:HEAD-TITLE:END -->
   <style>
     /* Default Theme: Solarized Light (Canonical Ethan Schoonover Palette) */
@@ -748,6 +748,13 @@
       font-size: 0.85rem;
     }
 
+    footer .meta-grid {
+      background: var(--bg-card);
+      color: var(--text);
+      text-align: left;
+      margin-bottom: 0;
+    }
+
     footer a,
     .card a {
       color: var(--accent);
@@ -873,6 +880,12 @@
 
     #link-style-svg-badge-container svg {
       display: block;
+    }
+
+    .link-style-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0.55rem 0 0;
     }
 
     /* Hidden Score Explainer Tab */
@@ -1071,12 +1084,12 @@
     <h1>MADE: Measure of AI in Design &amp; Execution</h1>
       <!-- SYNC:HEADER-H1:END -->
       <p class="subtitle">
-        A self-disclosure AI rating scale for published or distributed creative and technical works that separates
+        A voluntary AI disclosure scale for creative and technical works, separating
         <strong>conceptual design (Ideation)</strong> from <strong>tangible production (Execution)</strong>.
       </p>
       <nav class="tabs" aria-label="Document views">
         <!-- SYNC:TAB1-BTN:START -->
-      <button class="tab-btn active" onclick="switchTab('spec', this)">Full v1.0.0-rc5 Specification</button>
+      <button class="tab-btn active" onclick="switchTab('spec', this)">MADE Specification</button>
         <!-- SYNC:TAB1-BTN:END -->
         <button id="tab-btn-generator" class="tab-btn" onclick="switchTab('generator', this)">Interactive Badge &amp; Disclosure
           Builder</button>
@@ -1086,7 +1099,7 @@
 
   <main class="container">
 
-    <!-- ================= TAB 1 (DEFAULT): FULL v1.0.0-rc5 SPECIFICATION ================= -->
+    <!-- ================= TAB 1 (DEFAULT): MADE SPECIFICATION ================= -->
     <section id="tab-spec">
       <!-- SYNC:TAB-SPEC:START -->
     <div class="spec-toc-sticky">
@@ -1104,35 +1117,8 @@
     </div>
 
     <div class="card" id="spec-purpose-philosophy" tabindex="-1">
-      <div class="meta-grid">
-        <div class="meta-item">
-          <strong>Version</strong>
-          <span>1.0.0-rc5</span>
-        </div>
-        <div class="meta-item">
-          <strong>Status</strong>
-          <span>Release Candidate</span>
-        </div>
-        <div class="meta-item">
-          <strong>Specification License</strong>
-          <span><a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND 4.0</a></span>
-        </div>
-        <div class="meta-item">
-          <strong>Date</strong>
-          <span>December 2026</span>
-        </div>
-        <div class="meta-item">
-          <strong>Author</strong>
-          <span>Jim Leonard (<a href="mailto:mobygamer@gmail.com">mobygamer@gmail.com</a>)</span>
-        </div>
-        <div class="meta-item">
-          <strong>Templates, Badges, Tags, &amp; Code License</strong>
-          <span><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal (Public Domain)</a></span>
-        </div>
-      </div>
-
       <h2><span>Purpose &amp; Philosophy</span></h2>
-      <p><strong>MADE (Measure of AI in Design &amp; Execution)</strong> is a voluntary, author-declared rating framework for published or distributed creative and technical works (such as software, games, written publications, visual and digital art, and recorded music) that enables creators to transparently communicate how generative AI was used in their projects. What sets MADE apart from previous AI disclosure scales is that it rates <em>conceptual design</em> separately from <em>tangible production</em>, rather than reducing an entire project to a single number.</p>
+      <p><strong>MADE (Measure of AI in Design &amp; Execution)</strong> is a voluntary, author-declared rating framework for published creative and technical works, including software, games, written publications, visual art, and recorded music. It gives creators a clear way to communicate whether and how AI was used in their projects. What sets MADE apart from previous AI disclosure scales is that it rates <em>conceptual design</em> separately from <em>tangible production</em>, rather than reducing an entire project to a single number.</p>
       <h3>Why Single-Number Scales Fail</h3>
       <p>Different audiences, creative disciplines, and platforms care about different aspects of how a work was made. Some care primarily about <em>conceptual origin</em> (whether the underlying ideas, architecture, plot, or composition came from a human mind), while others care primarily about <em>tangible craft</em> (whether the code, prose, artwork, or recording was produced by hand).</p>
       <p>Most disclosure scales and frameworks<sup class="fn-ref" id="fnref-1"><a href="#fn-1" aria-label="Footnote 1">[1]</a></sup> collapse both categories onto a single numeric spectrum or a single category label, routinely placing <em>brainstorming and ideation</em> at a lower number than <em>tangible production</em>. Merging these two independent categories into one score obscures how a work was actually made:</p>
@@ -1155,7 +1141,7 @@
         <li><strong><code>4</code>: Autonomous</strong></li>
       </ul>
       <p><strong>MADE is a descriptive measurement standard, not a value judgment.</strong> It separates conceptual origin from tangible production so creators can describe their process accurately, leaving audiences to apply their own priorities.</p>
-      <p>In many creative disciplines, ideation and execution happen iteratively, and continuously inform one another, rather than unfolding in two strictly isolated phases. MADE separates them as a practical disclosure shorthand for published artifacts (comparable to film or album credits distinguishing composition from performance and production), not as a claim that the two are philosophically or aesthetically separable. Ephemeral live performances, everyday activities, or workflows where a creator prefers a brief plain-English note remain outside MADE's intended scope.</p>
+      <p>In many creative disciplines, ideation and execution happen iteratively and continuously inform one another, rather than unfolding in two strictly isolated phases. MADE separates them as a practical disclosure shorthand for published artifacts (comparable to film or album credits distinguishing composition from performance and production), not as a claim that the two are philosophically or aesthetically separable. Ephemeral live performances, as well as projects where a creator simply prefers a brief plain-English note, remain outside MADE's intended scope.</p>
       <h3>Example Usage</h3>
       <p>Assume a creative project was 100% designed by a human, who then used AI to generate the supporting material alongside hand-crafted primary work. The project's author could then self-disclose the following MADE score:</p>
       <pre><code>MADE: I0 / E2
@@ -1163,7 +1149,7 @@
 # Expanded form
 MADE: I0 / E2 (Ideation: Unassisted; Execution: Hybrid)
 
-# Regular form, disclosing what tools were used
+# Shorthand form, disclosing what tools were used
 MADE: I0 / E2 [Claude Code, Midjourney]</code></pre>
     </div>
 
@@ -1242,13 +1228,13 @@ MADE: I0 / E2 [Claude Code, Midjourney]</code></pre>
           <tr>
             <td><span class="lvl-badge b-2">E2</span></td>
             <td><strong>Hybrid</strong></td>
-            <td>Combined human and AI production, where human-crafted primary work is paired with AI-generated supporting assets.</td>
+            <td>Combined human and AI production, where human-crafted work is blended or paired with AI-generated sections or assets.</td>
             <td><strong>Programming:</strong> Hand-coding the core application engine while using AI to generate test harnesses, build scripts, or CLI parsers.<br><strong>Writing:</strong> Writing the primary text of a book or article while using AI to generate summary tables, indexes, or data charts.<br><strong>Art:</strong> Hand-drawing all characters and foregrounds while using AI to assist with repetitive background textures or in-between animation frames.<br><strong>Music:</strong> Performing lead vocals and primary instruments by hand while using AI to generate secondary accompaniment stems or drum fills.</td>
           </tr>
           <tr>
             <td><span class="lvl-badge b-3">E3</span></td>
             <td><strong>Directed</strong></td>
-            <td>AI produced the component's output strictly from detailed human specifications and constraints, verified by the creator.</td>
+            <td>AI produced the output strictly from detailed human specifications and constraints, verified by the creator.</td>
             <td><strong>Programming:</strong> Providing an LLM with a detailed, human-authored specification and algorithm so it writes a companion utility in a secondary language, followed by human testing.<br><strong>Writing:</strong> Translating a human-authored book into another language using AI under strict glossary constraints, followed by human review.<br><strong>Art:</strong> Generating rendered assets using a workflow tightly constrained by human-drawn control maps, depth maps, and manual paint-overs.<br><strong>Music:</strong> Synthesizing a vocal or orchestral performance from a human-written score and lyric sheet, followed by manual mixing.</td>
           </tr>
           <tr>
@@ -1265,8 +1251,8 @@ MADE: I0 / E2 [Claude Code, Midjourney]</code></pre>
       <h2><span>Disclosure Format &amp; Syntax</span></h2>
       <p>At its simplest, a MADE disclosure always begins with the <code>MADE:</code> prefix (including the colon), followed by a single Ideation level (<code>I0</code> to <code>I4</code>) and a single Execution level (<code>E0</code> to <code>E4</code>) separated by a forward slash (<code>/</code>). For example:</p>
       <p><code>MADE: I1 / E0</code></p>
-      <p>For works with uniform AI usage throughout, this single rating is all that is necessary. When first introducing MADE in prose alongside a rating, authors are encouraged to spell out its full name (<strong>MADE (Measure of AI in Design &amp; Execution)</strong>) or link to the specification.</p>
-      <p>MADE also defines a <strong>layered disclosure format</strong> that can scale with project complexity. Multi-component projects (where there were multiple levels of human and AI involvement for various pieces) can summarize multiple levels in the overall score, while optionally documenting individual components and source files underneath.</p>
+      <p>For most works, or whenever an author prefers a single project-wide summary (such as <code>MADE: I1 / E0</code> or <code>MADE: I0 / E2</code>), this single rating is all that is necessary. When first introducing MADE in prose alongside a rating, authors are encouraged to spell out its full name (<strong>MADE (Measure of AI in Design &amp; Execution)</strong>) or <a href="https://madespec.org/" target="_blank" rel="noopener">link to the specification</a>.</p>
+      <p>MADE also defines an optional <strong>layered disclosure format</strong> for creators who want finer granularity across multi-component projects. Instead of folding an entire release into one summary level, authors can list the specific levels used across distinct parts in the overall score (for example, distinguishing an <code>I0 / E0</code> core engine from <code>I1 / E3</code> conversion utilities as <code>MADE: I0-I1 / E0,E3</code>), while optionally documenting individual components and source files underneath.</p>
       <blockquote>
         <p><strong>Note:</strong> You do not need to format complex disclosures by hand; the accompanying <strong>Interactive Badge and Disclosure Builder</strong> can automatically generate multi-level scores, badges, component breakdowns, and file header tags.</p>
       </blockquote>
@@ -1352,14 +1338,14 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
     <div class="card" id="spec-questions-and-answers" tabindex="-1">
       <h2><span>Questions and Answers</span></h2>
       <h3>If I use an AI tool that only checks or cleans up my work and doesn't create anything new, would I still be obligated to disclose it?</h3>
-      <p>While international laws and industry standards differ, in general you would not be obligated. Under the European Union AI Act (Regulation (EU) 2024/1689, Article 50(2)), tools that "perform an assistive function for standard editing" or do not substantially alter the input data or its semantics are exempted. Similarly, the United States Copyright Office registration policy (88 FR 16190) establishes that authors are only required to disclose AI-generated content that exceeds <em>de minimis amounts</em>; using AI merely as an assistive tool to edit, touch up, or format work that remains human-authored does not require disclosure. However, this distinction changes once a tool synthesizes novel material that goes into the finished release, such as generative inpainting of new visual elements, rewriting passages, generating code, or resynthesizing vocal takes.</p>
+      <p>While MADE does not provide legal advice and international rules differ, major regulatory frameworks generally draw the same boundary. Under the European Union AI Act (Regulation (EU) 2024/1689, Article 50(2)), AI systems that "perform an assistive function for standard editing" or do not substantially alter the input data or its semantics are exempted from synthetic-output marking requirements. Similarly, the United States Copyright Office registration policy (88 FR 16190) establishes that applicants are only required to disclose AI-generated content that exceeds <em>de minimis amounts</em>; using AI merely as an assistive tool to edit, touch up, or format work that remains human-authored does not require disclosure. However, this distinction changes once a tool <em>synthesizes novel material</em> that goes into the finished release, such as generative inpainting of new visual elements, rewriting passages, generating code, or resynthesizing vocal takes.</p>
       <p>MADE does not evaluate or dictate how an author chooses to measure or disclose their level of AI usage. That said, an AI tool used strictly for diagnostics, proofreading, or corrective signal cleanup (such as denoising, dynamic EQ, or pitch correction) would generally be classified as <code>E1</code>, whereas tools that do not modify the output signal remain <code>E0</code>.</p>
       <h3>Which other AI disclosure standards separate Design from Execution just like MADE, but provide even more functionality?</h3>
       <p>With at least <a href="https://xkcd.com/927/" target="_blank" rel="noopener">14 competing standards</a> for AI disclosure in circulation, as of publication there are at least two specifications that allow separating conceptual design from execution while providing additional specialized features:</p>
       <p><a href="https://ai-declaration.md/" target="_blank" rel="noopener">AI-DECLARATION.md</a> is more comprehensive than MADE, providing extensive features relevant to software development: a formal machine-readable YAML specification, tracking AI involvement across six discrete software lifecycle processes, and granular path-based component mappings. However, you may still prefer MADE if your work spans non-software disciplines like creative writing, art, and music, or if you prefer a compact human-readable shorthand (such as "<code>MADE: I0 / E2</code>").</p>
       <p>The <a href="https://aiattribution.github.io/" target="_blank" rel="noopener">AI Attribution Toolkit</a> has multiple orthogonal declarations, allows for independent disclosure of design and execution, and is applicable to non-software works. Attributions are represented as tagged shorthand, such as <code>AIA Ph SeCe Hin R v1.0</code>. They offer <a href="https://aiattribution.github.io/interpret-attribution" target="_blank" rel="noopener">a tool to expand attributions back into natural language</a>.</p>
       <h3>Does MADE align with disclosure rules on commercial platforms?</h3>
-      <p>Mostly yes. Major digital storefronts already draw a practical line between assistive workflow tools and directly generated output. Amazon Kindle Direct Publishing (KDP) exempts AI-assisted brainstorming, outlining, and grammar editing from disclosure, while requiring authors to declare AI-generated text and images. Valve's Steam Content Survey focuses disclosure on pre-generated or live-generated player-facing assets. Medium requires explicit transparency labels whenever AI assistance is used. MADE mirrors these by letting creators disclose individual pieces or components of their project separately from generative execution, without over-reporting routine operations as "AI generation".</p>
+      <p>Mostly yes. Major digital storefronts already draw a practical line between assistive workflow tools and directly generated output. Amazon Kindle Direct Publishing (KDP) exempts AI-assisted brainstorming, outlining, and grammar editing from disclosure, while requiring authors to declare AI-generated text and images. Medium similarly permits AI-assisted outlining, brainstorming, and editing without disclosure, while requiring upfront transparency for AI-generated text and images. Valve's Steam Content Survey focuses disclosure on pre-generated or live-generated player-facing assets. MADE mirrors these policies by letting creators distinguish assistive tools from generative execution across individual components, without over-reporting routine operations as "AI generation".</p>
       <h3>Does MADE compete with cryptographic provenance standards like C2PA (Content Credentials)?</h3>
       <p>No, because C2PA and MADE solve different problems. C2PA embeds cryptographic assertions inside binary files to verify editing history and tool provenance, while MADE is used to self-declare how much AI was involved in the creation of an asset.</p>
       <h3>If I prompt an AI tool with my own original idea, can I use <code>I0</code> (Unassisted) Ideation?</h3>
@@ -1387,7 +1373,7 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
           <span>Select Project Ideation &amp; Execution Levels</span>
         </h2>
         <p style="font-size:0.88rem;color:var(--text-dim);margin-bottom:1rem;">
-          Select the applicable ideation and execution levels below to accurately communicate how generative AI was used in the conceptual design and tangible production of your project.
+          Select the applicable ideation and execution levels below to accurately communicate whether and how AI was used in the conceptual design and tangible production of your project.
         </p>
 
         <div id="section1-lock-banner" class="locked-banner hidden" role="status" aria-live="polite">
@@ -1467,14 +1453,14 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
               <span class="lvl-badge b-2">E2</span>
               <div class="level-info">
                 <strong>Hybrid</strong>
-                <span>Combined human and AI production, where human-crafted primary work is paired with AI-generated supporting assets.</span>
+                <span>Combined human and AI production, where human-crafted work is blended or paired with AI-generated sections or assets.</span>
               </div>
             </div>
             <div class="level-option" data-level="3" onclick="toggleExecution(3)">
               <span class="lvl-badge b-3">E3</span>
               <div class="level-info">
                 <strong>Directed</strong>
-                <span>AI produced the component's output strictly from detailed human specifications and constraints, verified by the creator.</span>
+                <span>AI produced the output strictly from detailed human specifications and constraints, verified by the creator.</span>
               </div>
             </div>
             <div class="level-option" data-level="4" onclick="toggleExecution(4)">
@@ -1570,6 +1556,9 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
               <button type="button" class="btn-sm" onclick="downloadPngBadge()">Download PNG Badge</button>
             </div>
           </div>
+          <p id="link-style-badge-note" class="link-style-note">
+            Save the downloaded badge at <code>images/made-badge.svg</code>, or update the image path in the snippet below (including if using PNG).
+          </p>
         </fieldset>
 
         <h3>Markdown Disclosure Block (for README.md, Portfolio, or Colophon)</h3>
@@ -1676,11 +1665,32 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
 
     <footer>
       <!-- SYNC:FOOTER:START -->
-    <p>
-      <strong>MADE Specification v1.0.0-rc5</strong> is licensed under <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND 4.0</a>.<br>
-      All generated badges, disclosure snippets, metadata header tags, and accompanying software scripts are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal (Public Domain)</a>.<br>
-      Official specification source, templates, and grammar files: <a href="https://github.com/MobyGamer/MADE-specification" target="_blank" rel="noopener">MADE Project Files on GitHub</a>.
-    </p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <strong>Version</strong>
+        <span>1.0.0-rc6</span>
+      </div>
+      <div class="meta-item">
+        <strong>Status</strong>
+        <span>Release Candidate</span>
+      </div>
+      <div class="meta-item">
+        <strong>Specification License</strong>
+        <span><a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND 4.0</a></span>
+      </div>
+      <div class="meta-item">
+        <strong>Date</strong>
+        <span>December 2026</span>
+      </div>
+      <div class="meta-item">
+        <strong>Author</strong>
+        <span>Jim Leonard (<a href="mailto:mobygamer@gmail.com">mobygamer@gmail.com</a>)</span>
+      </div>
+      <div class="meta-item">
+        <strong>Templates, Badges, Tags, &amp; Code License</strong>
+        <span><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal (Public Domain)</a></span>
+      </div>
+    </div>
       <!-- SYNC:FOOTER:END -->
     </footer>
 
@@ -1691,7 +1701,7 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
   const SPEC_DATA = {
     "acronym": "MADE",
     "fullName": "Measure of AI in Design & Execution",
-    "version": "1.0.0-rc5",
+    "version": "1.0.0-rc6",
     "canonicalUri": "https://madespec.org/",
     "homepage": "https://madespec.org/",
     "ideationTitles": [
@@ -1718,8 +1728,8 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
     "executionDefinitions": [
       "100% human-produced code, prose, illustration, or musical performance by the human creator.",
       "100% human-authored primary output. AI is used strictly for diagnostics, proofreading, syntax checking, or minor cleanup.",
-      "Combined human and AI production, where human-crafted primary work is paired with AI-generated supporting assets.",
-      "AI produced the component's output strictly from detailed human specifications and constraints, verified by the creator.",
+      "Combined human and AI production, where human-crafted work is blended or paired with AI-generated sections or assets.",
+      "AI produced the output strictly from detailed human specifications and constraints, verified by the creator.",
       "Generated end-to-end by AI from minimal prompts with little or no human specification or review."
     ]
   };
@@ -2199,6 +2209,10 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
       if (linkStyleBadgeControls) {
         linkStyleBadgeControls.classList.toggle('hidden', linkStyle !== 'badge');
       }
+      const linkStyleBadgeNote = document.getElementById('link-style-badge-note');
+      if (linkStyleBadgeNote) {
+        linkStyleBadgeNote.classList.toggle('hidden', linkStyle !== 'badge');
+      }
       const badgeAlt = `${SPEC_DATA.acronym}: ${scoreCompact}`;
       const badgeMd = `[![${badgeAlt}](images/made-badge.svg)](${badgeLinkUrl})`;
       const badgeHtml = `<a href="${escapeHtml(badgeLinkUrl)}"><img src="images/made-badge.svg" alt="${escapeHtml(badgeAlt)}" height="24"></a>`;
@@ -2318,7 +2332,7 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
 
     function getIdeationSummary(levels, info, hasComponents) {
       if (levels.length > 1) {
-        const base = `Project components span multiple ideation levels (${info.compact}: ${info.titles}).`;
+        const base = 'Project components span multiple ideation levels.';
         return hasComponents ? `${base} See the component breakdown for details.` : base;
       }
       return SPEC_DATA.ideationDefinitions[levels[0]];
@@ -2326,7 +2340,7 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
 
     function getExecutionSummary(levels, info, hasComponents) {
       if (levels.length > 1) {
-        const base = `Project components span multiple execution levels (${info.compact}: ${info.titles}).`;
+        const base = 'Project components span multiple execution levels.';
         return hasComponents ? `${base} See the component breakdown for details.` : base;
       }
       return SPEC_DATA.executionDefinitions[levels[0]];
@@ -2580,6 +2594,17 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
         return { valid: false, error: 'Please enter a MADE score to decipher.' };
       }
 
+      if (working.startsWith('<!--') && working.endsWith('-->')) {
+        working = working.slice(4, -3).trim();
+      } else if (working.startsWith('/*') && working.endsWith('*/')) {
+        working = working.slice(2, -2).trim();
+      } else {
+        working = working.replace(/^(?:\/\/|#|--|;)\s*/, '').trim();
+      }
+      if (!working) {
+        return { valid: false, error: 'Please enter a MADE score to decipher.' };
+      }
+
       let tools = [];
       if (working.includes('[') || working.includes(']')) {
         const bracketMatch = working.match(/^(.*?)\s*\[([^\[\]]*)\]\s*$/);
@@ -2646,7 +2671,7 @@ MADE: I1 / E3 (Ideation: Assisted; Execution: Directed) [GPT-4o]</code></pre>
       p1.append(document.createElement('br'));
       p1.append(
         isUniform
-          ? 'A single Ideation level and a single Execution level apply uniformly across the work.'
+          ? 'This project-wide rating summarizes the work under a single Ideation level and a single Execution level.'
           : 'This is a multi-component disclosure summarizing all applicable Ideation and Execution levels used across distinct parts of the work.'
       );
 

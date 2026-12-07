@@ -164,21 +164,21 @@ This project is self-disclosed under the **[MADE (Measure of AI in Design & Exec
 ### 7.3 Shields.io Markdown Badges
 - **100% Human (`I0 / E0`):**
   ```markdown
-  [![MADE: I0 / E0](https://img.shields.io/badge/MADE-I0_%2F_E0-16a34a?style=flat-square&labelColor=073642)](https://madespec.org/)
+  [![MADE: I0 / E0](https://img.shields.io/badge/MADE-I0_%2F_E0-16a34a?style=flat-square&labelColor=073642)](https://madespec.org/?score=I0/E0)
   ```
 - **Human-Created with Research/Diagnostic Assist (`I1 / E1`):**
   ```markdown
-  [![MADE: I1 / E1](https://img.shields.io/badge/MADE-I1_%2F_E1-06b6d4?style=flat-square&labelColor=073642)](https://madespec.org/)
+  [![MADE: I1 / E1](https://img.shields.io/badge/MADE-I1_%2F_E1-06b6d4?style=flat-square&labelColor=073642)](https://madespec.org/?score=I1/E1)
   ```
 - **Contiguous Range Project (`I1 / E0-E2`):**
   ```markdown
-  [![MADE: I1 / E0-E2](https://img.shields.io/badge/MADE-I1_%2F_E0--E2-268bd2?style=flat-square&labelColor=073642)](https://madespec.org/)
+  [![MADE: I1 / E0-E2](https://img.shields.io/badge/MADE-I1_%2F_E0--E2-268bd2?style=flat-square&labelColor=073642)](https://madespec.org/?score=I1/E0-E2)
   ```
 - **Multi-Component Project (`I0-I1 / E0,E3`):**
   ```markdown
-  [![MADE: I0-I1 / E0,E3](https://img.shields.io/badge/MADE-I0--I1_%2F_E0%2CE3-d97706?style=flat-square&labelColor=073642)](https://madespec.org/)
+  [![MADE: I0-I1 / E0,E3](https://img.shields.io/badge/MADE-I0--I1_%2F_E0%2CE3-d97706?style=flat-square&labelColor=073642)](https://madespec.org/?score=I0-I1/E0,E3)
   ```
 - **Vibe-Coded / High-AI Project (`I3-I4 / E4`):**
   ```markdown
-  [![MADE: I3-I4 / E4](https://img.shields.io/badge/MADE-I3--I4_%2F_E4-d9381e?style=flat-square&labelColor=073642)](https://madespec.org/)
+  [![MADE: I3-I4 / E4](https://img.shields.io/badge/MADE-I3--I4_%2F_E4-d9381e?style=flat-square&labelColor=073642)](https://madespec.org/?score=I3-I4/E4)
   ```

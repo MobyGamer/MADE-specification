@@ -1,6 +1,6 @@
-# MADE: Measure of AI in Design & Execution, Specification v1.0.0-rc5
+# MADE: Measure of AI in Design & Execution, Specification v1.0.0-rc6
 
-- **Version:** 1.0.0-rc5
+- **Version:** 1.0.0-rc6
 - **Status:** Release Candidate
 - **Canonical URI:** https://madespec.org/
 - **Repository:** https://github.com/MobyGamer/MADE-specification
@@ -13,7 +13,7 @@
 
 ## 1. Purpose & Philosophy <!-- nav: Purpose & Philosophy -->
 
-**MADE (Measure of AI in Design & Execution)** is a voluntary, author-declared rating framework for published or distributed creative and technical works (such as software, games, written publications, visual and digital art, and recorded music) that enables creators to transparently communicate how generative AI was used in their projects. What sets MADE apart from previous AI disclosure scales is that it rates *conceptual design* separately from *tangible production*, rather than reducing an entire project to a single number.
+**MADE (Measure of AI in Design & Execution)** is a voluntary, author-declared rating framework for published creative and technical works, including software, games, written publications, visual art, and recorded music. It gives creators a clear way to communicate whether and how AI was used in their projects. What sets MADE apart from previous AI disclosure scales is that it rates *conceptual design* separately from *tangible production*, rather than reducing an entire project to a single number.
 
 ### Why Single-Number Scales Fail
 Different audiences, creative disciplines, and platforms care about different aspects of how a work was made. Some care primarily about *conceptual origin* (whether the underlying ideas, architecture, plot, or composition came from a human mind), while others care primarily about *tangible craft* (whether the code, prose, artwork, or recording was produced by hand).
@@ -36,7 +36,7 @@ Both categories use the same five symmetrical, whole-number levels:
 
 **MADE is a descriptive measurement standard, not a value judgment.** It separates conceptual origin from tangible production so creators can describe their process accurately, leaving audiences to apply their own priorities.
 
-In many creative disciplines, ideation and execution happen iteratively, and continuously inform one another, rather than unfolding in two strictly isolated phases. MADE separates them as a practical disclosure shorthand for published artifacts (comparable to film or album credits distinguishing composition from performance and production), not as a claim that the two are philosophically or aesthetically separable. Ephemeral live performances, everyday activities, or workflows where a creator prefers a brief plain-English note remain outside MADE's intended scope.
+In many creative disciplines, ideation and execution happen iteratively and continuously inform one another, rather than unfolding in two strictly isolated phases. MADE separates them as a practical disclosure shorthand for published artifacts (comparable to film or album credits distinguishing composition from performance and production), not as a claim that the two are philosophically or aesthetically separable. Ephemeral live performances, as well as projects where a creator simply prefers a brief plain-English note, remain outside MADE's intended scope.
 
 ### Example Usage
 
@@ -48,7 +48,7 @@ MADE: I0 / E2
 # Expanded form
 MADE: I0 / E2 (Ideation: Unassisted; Execution: Hybrid)
 
-# Regular form, disclosing what tools were used
+# Shorthand form, disclosing what tools were used
 MADE: I0 / E2 [Claude Code, Midjourney]
 ```
 
@@ -76,8 +76,8 @@ The **Execution** level measures how the finished work (source code, prose, visu
 | :--- | :--- | :--- | :--- |
 | **`E0`** | **Unassisted** | 100% human-produced code, prose, illustration, or musical performance by the human creator. | **Programming:** Writing source code or assembly routines completely by hand.<br>**Writing:** Typing and editing a manuscript manually without generative text tools.<br>**Art:** Drawing, painting, or modeling artwork entirely by hand.<br>**Music:** Performing, sequencing, mixing, and mastering audio manually using only traditional (non-AI) tools, or read-only meters that do not modify the output signal. |
 | **`E1`** | **Assisted** | 100% human-authored primary output. AI is used strictly for diagnostics, proofreading, syntax checking, or minor cleanup. | **Programming:** Writing code manually and using an LLM to scan for off-by-one bugs or syntax errors.<br>**Writing:** Writing prose by hand while using AI as an interactive phrase thesaurus or proofreader.<br>**Art:** Hand-painting digital art, then using AI tools strictly for automated dust removal or minor margin bleed extension for print preparation.<br>**Music:** Recording live instruments and using AI-assisted plugins strictly for corrective signal cleanup (such as spectral denoising, dynamic EQ, pitch correction, or restoring a clipped sample) without generating new musical material. |
-| **`E2`** | **Hybrid** | Combined human and AI production, where human-crafted primary work is paired with AI-generated supporting assets. | **Programming:** Hand-coding the core application engine while using AI to generate test harnesses, build scripts, or CLI parsers.<br>**Writing:** Writing the primary text of a book or article while using AI to generate summary tables, indexes, or data charts.<br>**Art:** Hand-drawing all characters and foregrounds while using AI to assist with repetitive background textures or in-between animation frames.<br>**Music:** Performing lead vocals and primary instruments by hand while using AI to generate secondary accompaniment stems or drum fills. |
-| **`E3`** | **Directed** | AI produced the component's output strictly from detailed human specifications and constraints, verified by the creator. | **Programming:** Providing an LLM with a detailed, human-authored specification and algorithm so it writes a companion utility in a secondary language, followed by human testing.<br>**Writing:** Translating a human-authored book into another language using AI under strict glossary constraints, followed by human review.<br>**Art:** Generating rendered assets using a workflow tightly constrained by human-drawn control maps, depth maps, and manual paint-overs.<br>**Music:** Synthesizing a vocal or orchestral performance from a human-written score and lyric sheet, followed by manual mixing. |
+| **`E2`** | **Hybrid** | Combined human and AI production, where human-crafted work is blended or paired with AI-generated sections or assets. | **Programming:** Hand-coding the core application engine while using AI to generate test harnesses, build scripts, or CLI parsers.<br>**Writing:** Writing the primary text of a book or article while using AI to generate summary tables, indexes, or data charts.<br>**Art:** Hand-drawing all characters and foregrounds while using AI to assist with repetitive background textures or in-between animation frames.<br>**Music:** Performing lead vocals and primary instruments by hand while using AI to generate secondary accompaniment stems or drum fills. |
+| **`E3`** | **Directed** | AI produced the output strictly from detailed human specifications and constraints, verified by the creator. | **Programming:** Providing an LLM with a detailed, human-authored specification and algorithm so it writes a companion utility in a secondary language, followed by human testing.<br>**Writing:** Translating a human-authored book into another language using AI under strict glossary constraints, followed by human review.<br>**Art:** Generating rendered assets using a workflow tightly constrained by human-drawn control maps, depth maps, and manual paint-overs.<br>**Music:** Synthesizing a vocal or orchestral performance from a human-written score and lyric sheet, followed by manual mixing. |
 | **`E4`** | **Autonomous** | Generated end-to-end by AI from minimal prompts with little or no human specification or review. | **All Fields:** Accepting bulk AI-generated code without reviewing the logic ("vibe-coding"), or publishing raw AI-generated text, images, or music directly from a prompt. |
 
 ---
@@ -88,9 +88,9 @@ At its simplest, a MADE disclosure always begins with the `MADE:` prefix (includ
 
 `MADE: I1 / E0`
 
-For works with uniform AI usage throughout, this single rating is all that is necessary. When first introducing MADE in prose alongside a rating, authors are encouraged to spell out its full name (**MADE (Measure of AI in Design & Execution)**) or link to the specification.
+For most works, or whenever an author prefers a single project-wide summary (such as `MADE: I1 / E0` or `MADE: I0 / E2`), this single rating is all that is necessary. When first introducing MADE in prose alongside a rating, authors are encouraged to spell out its full name (**MADE (Measure of AI in Design & Execution)**) or [link to the specification](https://madespec.org/).
 
-MADE also defines a **layered disclosure format** that can scale with project complexity. Multi-component projects (where there were multiple levels of human and AI involvement for various pieces) can summarize multiple levels in the overall score, while optionally documenting individual components and source files underneath.
+MADE also defines an optional **layered disclosure format** for creators who want finer granularity across multi-component projects. Instead of folding an entire release into one summary level, authors can list the specific levels used across distinct parts in the overall score (for example, distinguishing an `I0 / E0` core engine from `I1 / E3` conversion utilities as `MADE: I0-I1 / E0,E3`), while optionally documenting individual components and source files underneath.
 
 > **Note:** You do not need to format complex disclosures by hand; the accompanying **Interactive Badge and Disclosure Builder** can automatically generate multi-level scores, badges, component breakdowns, and file header tags.
 
@@ -192,7 +192,7 @@ MADE is free to use. The **specification prose** is licensed under **[CC BY-ND 4
 ## 6. Questions and Answers <!-- nav: Q&A -->
 
 ### If I use an AI tool that only checks or cleans up my work and doesn't create anything new, would I still be obligated to disclose it?
-While international laws and industry standards differ, in general you would not be obligated. Under the European Union AI Act (Regulation (EU) 2024/1689, Article 50(2)), tools that "perform an assistive function for standard editing" or do not substantially alter the input data or its semantics are exempted. Similarly, the United States Copyright Office registration policy (88 FR 16190) establishes that authors are only required to disclose AI-generated content that exceeds *de minimis amounts*; using AI merely as an assistive tool to edit, touch up, or format work that remains human-authored does not require disclosure. However, this distinction changes once a tool synthesizes novel material that goes into the finished release, such as generative inpainting of new visual elements, rewriting passages, generating code, or resynthesizing vocal takes.
+While MADE does not provide legal advice and international rules differ, major regulatory frameworks generally draw the same boundary. Under the European Union AI Act (Regulation (EU) 2024/1689, Article 50(2)), AI systems that "perform an assistive function for standard editing" or do not substantially alter the input data or its semantics are exempted from synthetic-output marking requirements. Similarly, the United States Copyright Office registration policy (88 FR 16190) establishes that applicants are only required to disclose AI-generated content that exceeds *de minimis amounts*; using AI merely as an assistive tool to edit, touch up, or format work that remains human-authored does not require disclosure. However, this distinction changes once a tool *synthesizes novel material* that goes into the finished release, such as generative inpainting of new visual elements, rewriting passages, generating code, or resynthesizing vocal takes.
 
 MADE does not evaluate or dictate how an author chooses to measure or disclose their level of AI usage. That said, an AI tool used strictly for diagnostics, proofreading, or corrective signal cleanup (such as denoising, dynamic EQ, or pitch correction) would generally be classified as `E1`, whereas tools that do not modify the output signal remain `E0`.
 
@@ -204,7 +204,7 @@ With at least [14 competing standards](https://xkcd.com/927/) for AI disclosure 
 The [AI Attribution Toolkit](https://aiattribution.github.io/) has multiple orthogonal declarations, allows for independent disclosure of design and execution, and is applicable to non-software works. Attributions are represented as tagged shorthand, such as `AIA Ph SeCe Hin R v1.0`. They offer [a tool to expand attributions back into natural language](https://aiattribution.github.io/interpret-attribution).
 
 ### Does MADE align with disclosure rules on commercial platforms?
-Mostly yes. Major digital storefronts already draw a practical line between assistive workflow tools and directly generated output. Amazon Kindle Direct Publishing (KDP) exempts AI-assisted brainstorming, outlining, and grammar editing from disclosure, while requiring authors to declare AI-generated text and images. Valve's Steam Content Survey focuses disclosure on pre-generated or live-generated player-facing assets. Medium requires explicit transparency labels whenever AI assistance is used. MADE mirrors these by letting creators disclose individual pieces or components of their project separately from generative execution, without over-reporting routine operations as "AI generation".
+Mostly yes. Major digital storefronts already draw a practical line between assistive workflow tools and directly generated output. Amazon Kindle Direct Publishing (KDP) exempts AI-assisted brainstorming, outlining, and grammar editing from disclosure, while requiring authors to declare AI-generated text and images. Medium similarly permits AI-assisted outlining, brainstorming, and editing without disclosure, while requiring upfront transparency for AI-generated text and images. Valve's Steam Content Survey focuses disclosure on pre-generated or live-generated player-facing assets. MADE mirrors these policies by letting creators distinguish assistive tools from generative execution across individual components, without over-reporting routine operations as "AI generation".
 
 ### Does MADE compete with cryptographic provenance standards like C2PA (Content Credentials)?
 No, because C2PA and MADE solve different problems. C2PA embeds cryptographic assertions inside binary files to verify editing history and tool provenance, while MADE is used to self-declare how much AI was involved in the creation of an asset.
